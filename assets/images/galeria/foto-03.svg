@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Brinde da Meia-Noite">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17382b"/>
+      <stop offset="100%" stop-color="#0b1f17"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg3)"/>
+  <!-- Taças brindando -->
+  <g stroke="#f3c969" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(335, 360) rotate(-14)">
+      <path d="M-45,-120 L45,-120 L34,10 C30,50 -30,50 -34,10 Z" fill="#f3c969" fill-opacity="0.18"/>
+      <line x1="0" y1="45" x2="0" y2="175"/>
+      <line x1="-45" y1="175" x2="45" y2="175"/>
+    </g>
+    <g transform="translate(465, 360) rotate(14)">
+      <path d="M-45,-120 L45,-120 L34,10 C30,50 -30,50 -34,10 Z" fill="#f3c969" fill-opacity="0.18"/>
+      <line x1="0" y1="45" x2="0" y2="175"/>
+      <line x1="-45" y1="175" x2="45" y2="175"/>
+    </g>
+    <!-- Faíscas do brinde -->
+    <line x1="400" y1="130" x2="400" y2="180"/>
+    <line x1="345" y1="150" x2="375" y2="190"/>
+    <line x1="455" y1="150" x2="425" y2="190"/>
+  </g>
+  <text x="400" y="690" text-anchor="middle" fill="#fbf5e9" font-family="Georgia, serif" font-size="30" font-weight="bold">Brinde da Meia-Noite</text>
+</svg>

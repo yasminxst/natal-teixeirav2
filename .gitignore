@@ -1,0 +1,14 @@
+# Arquivos sensíveis do sorteio (NUNCA publicar no GitHub ou Render)
+docs/backup-sorteio.txt
+docs/*.txt
+chaves-natal-teixeira-*.txt
+*backup-sorteio*
+
+# Imagens temporárias / brutas não otimizadas
+assets/images/temp/
+
+# Arquivos de sistema operacional e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

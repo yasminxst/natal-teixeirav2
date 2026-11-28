@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Natal Teixeira — Galeria da família, Amigo Oculto com chaves secretas individuais e Calculadora de Rateio inteligente.">
+  <meta name="theme-color" content="#071510">
+  <title>Natal Teixeira • Família, Amigo Oculto &amp; Rateio</title>
+
+  <!-- Favicon Natalino -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Open Graph / Preview para WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Natal Teixeira • Família, Amigo Oculto &amp; Rateio">
+  <meta property="og:description" content="Galeria de memórias da Família Teixeira, Amigo Oculto com chaves secretas individuais e Calculadora de Rateio da Ceia.">
+  <meta property="og:image" content="assets/images/galeria/foto-01.svg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fontes: Inter e Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            pinheiro: {
+              50: '#f1f7f4',
+              100: '#dcece4',
+              200: '#b8d9c9',
+              600: '#1f5a42',
+              700: '#184734',
+              800: '#113325',
+              900: '#0a2017',
+              950: '#071510',
+            },
+            vinho: {
+              50: '#fdf2f3',
+              100: '#fbe2e5',
+              500: '#c02634',
+              600: '#9e1c28',
+              700: '#7f1620',
+              800: '#5e1018',
+            },
+            dourado: {
+              100: '#fdf6e2',
+              200: '#f9e6b3',
+              300: '#f3d485',
+              400: '#e8bd55',
+              500: '#d49f2f',
+              600: '#b3811d',
+            },
+            marfim: '#faf6ee',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Estilos complementares -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-pinheiro-950 text-marfim font-sans antialiased selection:bg-dourado-400/30 selection:text-dourado-100">
+
+  <!-- Camada 0: Fundo Atmosférico Contínuo (Aurora + Neve & Poeira Dourada) -->
+  <div id="fundo-atmosferico" class="fixed inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="aurora-orb aurora-1"></div>
+    <div class="aurora-orb aurora-2"></div>
+    <div class="aurora-orb aurora-3"></div>
+    <div id="camada-particulas" class="absolute inset-0"></div>
+  </div>
+
+  <!-- Cabeçalho Fixo Glass -->
+  <header class="sticky top-0 z-40 bg-pinheiro-950/75 backdrop-blur-xl border-b border-dourado-300/15">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#inicio" class="flex items-center gap-2.5 group shrink-0">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-pinheiro-700 to-pinheiro-900 border border-dourado-300/35 text-dourado-300 flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          <i data-lucide="trees" class="w-5 h-5"></i>
+        </span>
+        <div>
+          <span class="font-serif text-lg sm:text-xl font-bold text-marfim tracking-tight block leading-none">Natal Teixeira</span>
+          <span class="text-[10px] font-semibold uppercase tracking-[0.18em] text-dourado-300/85">Tradição &amp; Família</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-1">
+        <a href="#galeria" class="px-3.5 py-2 rounded-xl text-sm font-medium text-pinheiro-100/85 hover:text-dourado-300 hover:bg-white/5 transition-colors">Galeria</a>
+        <a href="#amigo-oculto" class="px-3.5 py-2 rounded-xl text-sm font-medium text-pinheiro-100/85 hover:text-dourado-300 hover:bg-white/5 transition-colors">Amigo Oculto</a>
+        <a href="#calculadora" class="px-3.5 py-2 rounded-xl text-sm font-medium text-pinheiro-100/85 hover:text-dourado-300 hover:bg-white/5 transition-colors">Rateio da Ceia</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="btn-toggle-animacoes"
+          onclick="alternarAnimacoesFundo()"
+          aria-pressed="false"
+          title="Pausar animações de fundo"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-dourado-300/20 text-dourado-300 text-xs font-medium transition-all"
+        >
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Neve On</span>
+        </button>
+
+        <a href="#amigo-oculto" class="btn-shimmer inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-gradient-to-r from-vinho-700 to-vinho-600 hover:from-vinho-600 hover:to-vinho-500 border border-dourado-300/25 text-white text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 shadow-lg shadow-black/30 transition-all">
+          <i data-lucide="gift" class="w-4 h-4 shrink-0"></i>
+          <span class="sm:hidden">Sorteio</span>
+          <span class="hidden sm:inline">Ver Meu Sorteio</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio" class="relative z-10">
+    <!-- Hero & Identidade da Família -->
+    <section class="relative overflow-hidden">
+      <div class="hero-pattern absolute inset-0 opacity-35 pointer-events-none" aria-hidden="true"></div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 relative z-10">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 backdrop-blur-md border border-dourado-300/30 text-dourado-300 text-xs font-semibold tracking-wider uppercase shadow-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Nosso ponto de encontro natalino</span>
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] text-marfim">
+              Celebrando juntos o <span class="texto-shimmer-ouro italic">Natal Teixeira</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-pinheiro-100/80 max-w-2xl leading-relaxed">
+              Reunimos nossas melhores memórias em fotos, o sorteio secreto do nosso Amigo Oculto protegido por chave individual e o rateio transparente da ceia — tudo em um só lugar.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="#amigo-oculto" class="btn-shimmer inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-dourado-500 via-dourado-400 to-dourado-300 text-pinheiro-950 font-bold text-sm shadow-lg shadow-black/35 transition-all hover:brightness-105">
+                <i data-lucide="key-round" class="w-4 h-4"></i>
+                <span>Consultar Amigo Oculto</span>
+              </a>
+              <a href="#calculadora" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 backdrop-blur-md border border-dourado-300/25 text-marfim font-semibold text-sm transition-all">
+                <i data-lucide="calculator" class="w-4 h-4 text-dourado-300"></i>
+                <span>Calculadora de Rateio</span>
+              </a>
+              <a href="#galeria" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent hover:bg-white/5 text-pinheiro-100/85 hover:text-dourado-300 font-medium text-sm transition-all">
+                <i data-lucide="images" class="w-4 h-4"></i>
+                <span>Ver Galeria</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Card Contagem Regressiva -->
+          <div class="lg:col-span-5">
+            <div class="natal-card rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-3">
+                  <span class="w-10 h-10 rounded-xl bg-dourado-400/15 border border-dourado-300/30 text-dourado-300 flex items-center justify-center">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                  </span>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-widest text-dourado-300 font-semibold">Contagem Regressiva</p>
+                    <h2 id="titulo-contagem" class="font-serif text-lg font-bold text-marfim">Para a Ceia de Natal</h2>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-vinho-600/90 border border-dourado-300/25 text-[11px] font-semibold text-white">24 Dez</span>
+              </div>
+
+              <div class="grid grid-cols-4 gap-2.5 text-center" aria-live="polite">
+                <div class="rounded-2xl bg-pinheiro-950/75 border border-dourado-300/20 py-3.5 px-2">
+                  <span id="countdown-dias" class="block font-serif text-2xl sm:text-3xl font-bold text-dourado-300">--</span>
+                  <span class="text-[11px] uppercase tracking-wider text-pinheiro-100/70">Dias</span>
+                </div>
+                <div class="rounded-2xl bg-pinheiro-950/75 border border-dourado-300/20 py-3.5 px-2">
+                  <span id="countdown-horas" class="block font-serif text-2xl sm:text-3xl font-bold text-marfim">--</span>
+                  <span class="text-[11px] uppercase tracking-wider text-pinheiro-100/70">Horas</span>
+                </div>
+                <div class="rounded-2xl bg-pinheiro-950/75 border border-dourado-300/20 py-3.5 px-2">
+                  <span id="countdown-minutos" class="block font-serif text-2xl sm:text-3xl font-bold text-marfim">--</span>
+                  <span class="text-[11px] uppercase tracking-wider text-pinheiro-100/70">Min</span>
+                </div>
+                <div class="rounded-2xl bg-pinheiro-950/75 border border-dourado-300/20 py-3.5 px-2">
+                  <span id="countdown-segundos" class="block font-serif text-2xl sm:text-3xl font-bold text-dourado-300">--</span>
+                  <span class="text-[11px] uppercase tracking-wider text-pinheiro-100/70">Seg</span>
+                </div>
+              </div>
+
+              <p id="mensagem-contagem" class="mt-4 text-xs text-pinheiro-100/75 text-center">
+                Prepare o abraço, o presente e o apetite para a nossa noite especial.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor Ornamental -->
+    <div class="divisor-natal" aria-hidden="true">
+      <span class="divisor-emblema">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+      </span>
+    </div>
+
+    <!-- Seção 1: Galeria de Fotos da Família (Bento Grid + Lightbox) -->
+    <section id="galeria" class="secao-atmosferica secao-halo-pinheiro py-16 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-dourado-300 mb-2">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+              Álbum de Memórias
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-marfim">Galeria da Família</h2>
+            <p class="text-pinheiro-100/75 mt-2 max-w-xl">
+              Clique em qualquer registro para ampliar em tela cheia com título e história do momento.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filtrar galeria por edição">
+            <button type="button" onclick="filtrarGaleria('todos')" data-filtro="todos" class="btn-filtro-galeria px-3.5 py-1.5 rounded-full text-xs font-semibold bg-dourado-400 text-pinheiro-950 shadow-sm transition-all">Todos</button>
+            <button type="button" onclick="filtrarGaleria('2025')" data-filtro="2025" class="btn-filtro-galeria px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-dourado-300/20 text-pinheiro-100 hover:border-dourado-300/50 transition-all">Natal 2025</button>
+            <button type="button" onclick="filtrarGaleria('2024')" data-filtro="2024" class="btn-filtro-galeria px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-dourado-300/20 text-pinheiro-100 hover:border-dourado-300/50 transition-all">Natal 2024</button>
+            <button type="button" onclick="filtrarGaleria('classicos')" data-filtro="classicos" class="btn-filtro-galeria px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-dourado-300/20 text-pinheiro-100 hover:border-dourado-300/50 transition-all">Clássicos</button>
+          </div>
+        </div>
+
+        <!-- Bento Grid Responsivo -->
+        <div id="galeria-grid" class="reveal-on-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 auto-rows-[210px] gap-4">
+          <!-- Preenchido dinamicamente via js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor Ornamental -->
+    <div class="divisor-natal" aria-hidden="true">
+      <span class="divisor-emblema">
+        <i data-lucide="gift" class="w-3.5 h-3.5"></i>
+      </span>
+    </div>
+
+    <!-- Seção 2: Sistema de Amigo Oculto -->
+    <section id="amigo-oculto" class="secao-atmosferica secao-halo-vinho py-16 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-dourado-300 mb-2">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+              Sorteio Seguro Sem Servidor
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-marfim">Amigo Oculto Teixeira</h2>
+            <p class="text-pinheiro-100/75 mt-2 max-w-2xl">
+              Cada familiar recebe uma Chave Secreta individual para descobrir quem tirou. Ninguém tira a si mesmo e o painel do organizador nunca expõe os pares na tela.
+            </p>
+          </div>
+
+          <!-- Status da Fonte de Dados do Sorteio -->
+          <div id="badge-status-sorteio" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 backdrop-blur-md border border-dourado-300/20 text-xs font-semibold text-pinheiro-100 self-start md:self-auto">
+            <i data-lucide="info" class="w-4 h-4 text-dourado-300"></i>
+            <span>Aguardando sorteio</span>
+          </div>
+        </div>
+
+        <!-- Abas de Navegação do Módulo -->
+        <div class="reveal-on-scroll inline-flex p-1.5 rounded-2xl bg-pinheiro-950/75 backdrop-blur-md border border-dourado-300/20 mb-8" role="tablist" aria-label="Modos do Amigo Oculto">
+          <button type="button" id="tab-btn-consultar" role="tab" aria-selected="true" onclick="alternarAbaAmigoOculto('consultar')" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-vinho-700 to-vinho-600 text-white shadow-md transition-all">
+            <i data-lucide="eye" class="w-4 h-4"></i>
+            <span>Consultar Meu Resultado</span>
+          </button>
+          <button type="button" id="tab-btn-organizador" role="tab" aria-selected="false" onclick="alternarAbaAmigoOculto('organizador')" class="flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold text-pinheiro-100/75 hover:text-dourado-300 transition-all">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span>Painel do Organizador</span>
+          </button>
+        </div>
+
+        <!-- Aba 1: Consulta Individual -->
+        <div id="painel-consultar" class="reveal-on-scroll grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 natal-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center gap-3 mb-6">
+              <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-vinho-600 to-vinho-800 border border-dourado-300/30 text-dourado-200 flex items-center justify-center shadow-md">
+                <i data-lucide="key-round" class="w-5 h-5"></i>
+              </span>
+              <div>
+                <h3 class="font-serif text-xl font-bold text-marfim">Desbloquear Meu Amigo Oculto</h3>
+                <p class="text-xs text-pinheiro-100/70">Selecione seu nome e informe a chave recebida no privado.</p>
+              </div>
+            </div>
+
+            <form id="form-consulta-sorteio" onsubmit="consultarAmigoOculto(event)" class="space-y-4">
+              <div>
+                <label for="select-participante-consulta" class="block text-sm font-semibold text-pinheiro-100 mb-1.5">Quem é você?</label>
+                <select id="select-participante-consulta" required class="natal-input w-full rounded-xl px-4 py-3 text-sm">
+                  <option value="">Selecione seu nome...</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="input-chave-consulta" class="block text-sm font-semibold text-pinheiro-100 mb-1.5">Sua Chave Secreta</label>
+                <div class="relative">
+                  <input id="input-chave-consulta" type="password" required autocomplete="off" placeholder="Ex: ESTRELA-482" class="natal-input w-full rounded-xl px-4 py-3 pr-12 text-sm uppercase tracking-wider">
+                  <button type="button" id="btn-toggle-chave-consulta" onclick="alternarVisibilidadeSenha('input-chave-consulta', 'btn-toggle-chave-consulta')" aria-label="Mostrar ou ocultar chave" class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-pinheiro-100/70 hover:text-dourado-300 hover:bg-white/10 transition-colors">
+                    <i data-lucide="eye" class="w-4 h-4"></i>
+                  </button>
+                </div>
+              </div>
+
+              <p id="erro-consulta-sorteio" class="hidden text-xs font-medium text-vinho-100 bg-vinho-700/40 border border-vinho-500/40 rounded-xl px-3.5 py-2.5"></p>
+
+              <button type="submit" class="btn-shimmer w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-gradient-to-r from-dourado-500 via-dourado-400 to-dourado-300 text-pinheiro-950 font-bold text-sm shadow-lg shadow-black/30 transition-all hover:brightness-105">
+                <i data-lucide="unlock" class="w-4 h-4"></i>
+                <span>Revelar Quem Eu Tirei</span>
+              </button>
+            </form>
+
+            <div class="mt-5 pt-5 border-t border-dourado-300/15 flex items-start gap-2.5 text-xs text-pinheiro-100/70">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-dourado-300 shrink-0 mt-0.5"></i>
+              <p>Dica de privacidade: verifique se ninguém está olhando sua tela antes de revelar e clique em <strong class="text-marfim">Esconder Tela Agora</strong> logo em seguida.</p>
+            </div>
+          </div>
+
+          <!-- Cartão de Revelação -->
+          <div class="lg:col-span-6">
+            <div id="estado-aguardando-revelacao" class="rounded-3xl border border-dashed border-dourado-300/30 bg-pinheiro-900/45 backdrop-blur-md p-8 sm:p-10 text-center min-h-[340px] flex flex-col items-center justify-center">
+              <span class="w-16 h-16 rounded-2xl bg-dourado-400/15 border border-dourado-300/30 text-dourado-300 flex items-center justify-center mb-4">
+                <i data-lucide="gift" class="w-8 h-8"></i>
+              </span>
+              <h3 class="font-serif text-xl font-bold text-marfim">Resultado Protegido</h3>
+              <p id="texto-estado-consulta" class="text-sm text-pinheiro-100/75 mt-2 max-w-sm">
+                Escolha seu nome ao lado e digite sua Chave Secreta para abrir seu envelope natalino.
+              </p>
+            </div>
+
+            <div id="card-resultado-revelado" class="hidden revelacao-animada rounded-3xl bg-gradient-to-br from-pinheiro-800 via-pinheiro-900 to-vinho-800 text-white p-8 sm:p-10 border border-dourado-300/60 relative overflow-hidden">
+              <div class="hero-pattern absolute inset-0 opacity-25 pointer-events-none" aria-hidden="true"></div>
+              <div class="relative z-10 text-center space-y-5">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-dourado-400/20 border border-dourado-300/45 text-dourado-200 text-xs font-semibold uppercase tracking-wider">
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                  Envelope Desbloqueado
+                </span>
+
+                <div>
+                  <p class="text-sm text-pinheiro-100">Olá, <strong id="resultado-quem-consulta" class="text-white"></strong>! Você tirou:</p>
+                  <p id="resultado-nome-sorteado" class="texto-shimmer-ouro font-serif text-4xl sm:text-5xl font-extrabold mt-3 tracking-tight break-words"></p>
+                </div>
+
+                <p class="text-xs text-pinheiro-100/80 max-w-sm mx-auto">
+                  Guarde segredo! Ao trocar de aba ou clicar no botão abaixo, este cartão será ocultado automaticamente.
+                </p>
+
+                <button type="button" onclick="esconderResultadoAmigoOculto()" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-marfim text-vinho-800 hover:bg-white font-bold text-sm shadow-lg transition-all">
+                  <i data-lucide="eye-off" class="w-4 h-4"></i>
+                  <span>Esconder Tela Agora</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aba 2: Painel do Organizador -->
+        <div id="painel-organizador" class="hidden space-y-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- Cadastro de Participantes -->
+            <div class="lg:col-span-5 natal-card rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-10 h-10 rounded-xl bg-dourado-400/15 border border-dourado-300/30 text-dourado-300 flex items-center justify-center">
+                  <i data-lucide="user-plus" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-marfim">Cadastrar Familiar</h3>
+                  <p class="text-xs text-pinheiro-100/70">Defina nome e chave secreta individual</p>
+                </div>
+              </div>
+
+              <form id="form-cadastro-participante" onsubmit="adicionarParticipante(event)" class="space-y-4">
+                <div>
+                  <label for="input-nome-participante" class="block text-sm font-semibold text-pinheiro-100 mb-1.5">Nome do Participante</label>
+                  <input id="input-nome-participante" type="text" required maxlength="60" placeholder="Ex: Tia Maria, João Pedro..." class="natal-input w-full rounded-xl px-4 py-2.5 text-sm">
+                </div>
+
+                <div>
+                  <div class="flex items-center justify-between mb-1.5">
+                    <label for="input-chave-participante" class="text-sm font-semibold text-pinheiro-100">Chave Secreta Individual</label>
+                    <button type="button" onclick="sortearChaveAleatoria()" class="inline-flex items-center gap-1 text-xs font-semibold text-dourado-300 hover:text-dourado-200 transition-colors">
+                      <i data-lucide="dices" class="w-3.5 h-3.5"></i>
+                      <span>Sortear chave</span>
+                    </button>
+                  </div>
+                  <input id="input-chave-participante" type="text" required maxlength="32" placeholder="Ex: PANETONE-347" class="natal-input w-full rounded-xl px-4 py-2.5 text-sm uppercase tracking-wider">
+                </div>
+
+                <!-- Sugestões Natalinas -->
+                <div>
+                  <span class="block text-[11px] font-semibold uppercase tracking-wider text-pinheiro-100/65 mb-2">Sugestões natalinas (clique para usar):</span>
+                  <div id="sugestoes-chaves-natalinas" class="flex flex-wrap gap-1.5">
+                    <!-- Preenchido via js/app.js -->
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-shimmer w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-pinheiro-700 to-pinheiro-600 hover:brightness-110 border border-dourado-300/25 text-white font-semibold text-sm transition-all">
+                  <i data-lucide="plus" class="w-4 h-4"></i>
+                  <span>Adicionar ao Sorteio</span>
+                </button>
+              </form>
+            </div>
+
+            <!-- Lista de Participantes (Apenas Nome + Chave Secreta) -->
+            <div class="lg:col-span-7 natal-card rounded-3xl p-6 sm:p-7">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-marfim">
+                    Participantes e Chaves (<span id="contador-participantes">0</span>)
+                  </h3>
+                  <p class="text-xs text-pinheiro-100/70">Exibe somente <strong class="text-dourado-300">Nome + Chave Secreta</strong> para envio privado (pares nunca são exibidos).</p>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" onclick="baixarBackupChaves()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 border border-dourado-300/25 hover:border-dourado-300/55 text-xs font-semibold text-pinheiro-100 transition-colors">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-dourado-300"></i>
+                    <span>Baixar Chaves (.txt)</span>
+                  </button>
+                  <button type="button" onclick="limparSorteioLocal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-vinho-700/25 border border-vinho-500/35 hover:bg-vinho-700/45 text-xs font-semibold text-vinho-100 transition-colors">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    <span>Limpar</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="lista-participantes-organizador" class="space-y-2.5 max-h-[330px] overflow-y-auto pr-1">
+                <!-- Preenchido via js/app.js -->
+              </div>
+
+              <div class="mt-6 pt-5 border-t border-dourado-300/15 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <p class="text-xs text-pinheiro-100/70">
+                  Mínimo de <strong class="text-marfim">2 participantes</strong> (recomendado 3+) para executar o Derangement.
+                </p>
+                <button type="button" onclick="realizarSorteio()" class="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-vinho-700 to-vinho-600 hover:from-vinho-600 hover:to-vinho-500 border border-dourado-300/30 text-white font-semibold text-sm shadow-lg transition-all">
+                  <i data-lucide="shuffle" class="w-4 h-4"></i>
+                  <span>Realizar Sorteio Seguro</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bloco de Persistência Estática (CONFIGURACAO_SORTEIO_FIXO) -->
+          <div id="bloco-codigo-sorteio" class="hidden natal-card-strong rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+              <div class="flex items-start gap-3">
+                <span class="w-10 h-10 rounded-xl bg-dourado-400/20 border border-dourado-300/35 text-dourado-300 flex items-center justify-center shrink-0">
+                  <i data-lucide="code-2" class="w-5 h-5"></i>
+                </span>
+                <div>
+                  <h3 class="font-serif text-xl font-bold text-dourado-300">Sorteio Gerado! Código para Persistência Estática</h3>
+                  <p class="text-xs sm:text-sm text-pinheiro-100/85 mt-1">
+                    Copie a string ofuscada abaixo e cole dentro de <code class="px-1.5 py-0.5 rounded bg-white/10 text-dourado-200">const CONFIGURACAO_SORTEIO_FIXO = "...";</code> no topo do arquivo <code class="px-1.5 py-0.5 rounded bg-white/10 text-dourado-200">js/app.js</code> antes de publicar. Um backup local também já foi salvo neste navegador.
+                  </p>
+                </div>
+              </div>
+
+              <button type="button" onclick="copiarConfiguracaoFixa()" class="btn-shimmer inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-dourado-400 hover:bg-dourado-300 text-pinheiro-950 font-bold text-sm shrink-0 transition-all">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copiar String</span>
+              </button>
+            </div>
+
+            <textarea id="textarea-config-sorteio" readonly rows="3" aria-label="String codificada do sorteio" class="w-full rounded-2xl bg-pinheiro-950/90 border border-dourado-300/25 p-4 text-xs font-mono text-dourado-200 focus:outline-none select-all"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Divisor Ornamental -->
+    <div class="divisor-natal" aria-hidden="true">
+      <span class="divisor-emblema">
+        <i data-lucide="wallet" class="w-3.5 h-3.5"></i>
+      </span>
+    </div>
+
+    <!-- Seção 3: Calculadora de Despesas e Rateio Inteligente -->
+    <section id="calculadora" class="secao-atmosferica secao-halo-dourado py-16 sm:py-22">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+        <div class="reveal-on-scroll flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-dourado-300 mb-2">
+              <i data-lucide="wallet" class="w-4 h-4"></i>
+              Transparência Financeira
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-marfim">Calculadora de Despesas &amp; Rateio</h2>
+            <p class="text-pinheiro-100/75 mt-2 max-w-2xl">
+              Separe os gastos de Comida dos custos de Estrutura (Decoração, Vasilhames/Descartáveis e Outros) para calcular automaticamente a Cota Completa e a Cota Sem Comida.
+            </p>
+          </div>
+
+          <button type="button" onclick="importarParticipantesParaRateio()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/5 backdrop-blur-md border border-dourado-300/25 hover:border-dourado-300/60 text-xs font-semibold text-marfim shadow-sm self-start md:self-auto transition-all">
+            <i data-lucide="users" class="w-4 h-4 text-dourado-300"></i>
+            <span>Sincronizar Qtd. do Amigo Oculto</span>
+          </button>
+        </div>
+
+        <div class="reveal-on-scroll grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Coluna Esquerda: Configurações + Lançamento + Lista -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Configuração de Pessoas -->
+            <div class="natal-card rounded-3xl p-6">
+              <h3 class="font-serif text-lg font-bold text-marfim mb-4 flex items-center gap-2">
+                <i data-lucide="users-round" class="w-5 h-5 text-dourado-300"></i>
+                Configuração dos Pagantes
+              </h3>
+
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="input-total-pagantes" class="block text-xs font-semibold text-pinheiro-100 mb-1.5">Total de Pagantes</label>
+                  <input id="input-total-pagantes" type="number" min="1" max="200" value="10" oninput="atualizarConfigRateio()" class="natal-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                  <span class="text-[11px] text-pinheiro-100/60 mt-1 block">Rateiam toda a Estrutura</span>
+                </div>
+
+                <div>
+                  <label for="input-isentos-comida" class="block text-xs font-semibold text-pinheiro-100 mb-1.5">Isentos da Comida</label>
+                  <input id="input-isentos-comida" type="number" min="0" max="200" value="2" oninput="atualizarConfigRateio()" class="natal-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+                  <span class="text-[11px] text-pinheiro-100/60 mt-1 block">Levam pratos prontos</span>
+                </div>
+
+                <div>
+                  <label for="input-chave-pix" class="block text-xs font-semibold text-pinheiro-100 mb-1.5">Chave Pix (opcional)</label>
+                  <input id="input-chave-pix" type="text" placeholder="CPF, e-mail ou telefone" oninput="atualizarConfigRateio()" class="natal-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                  <span class="text-[11px] text-pinheiro-100/60 mt-1 block">Incluída no WhatsApp</span>
+                </div>
+              </div>
+
+              <p id="aviso-isentos-rateio" class="hidden mt-3 text-xs font-medium text-dourado-200 bg-dourado-500/15 border border-dourado-400/35 rounded-xl px-3.5 py-2"></p>
+            </div>
+
+            <!-- Formulário de Novo Gasto -->
+            <div class="natal-card rounded-3xl p-6">
+              <h3 class="font-serif text-lg font-bold text-marfim mb-4 flex items-center gap-2">
+                <i data-lucide="receipt" class="w-5 h-5 text-dourado-300"></i>
+                Lançar Despesa
+              </h3>
+
+              <form id="form-despesa" onsubmit="adicionarDespesa(event)" class="grid sm:grid-cols-12 gap-3.5">
+                <div class="sm:col-span-5">
+                  <label for="input-desc-despesa" class="block text-xs font-semibold text-pinheiro-100 mb-1">Descrição</label>
+                  <input id="input-desc-despesa" type="text" required maxlength="80" placeholder="Ex: Peru, guirlanda, copos..." class="natal-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+
+                <div class="sm:col-span-3">
+                  <label for="input-valor-despesa" class="block text-xs font-semibold text-pinheiro-100 mb-1">Valor (R$)</label>
+                  <input id="input-valor-despesa" type="number" step="0.01" min="0.01" required placeholder="0,00" class="natal-input w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+
+                <div class="sm:col-span-4">
+                  <label for="select-categoria-despesa" class="block text-xs font-semibold text-pinheiro-100 mb-1">Categoria</label>
+                  <select id="select-categoria-despesa" class="natal-input w-full rounded-xl px-3 py-2.5 text-sm">
+                    <option value="comida">🍽️ Comida (Separada)</option>
+                    <option value="decoracao">🎄 Decoração</option>
+                    <option value="vasilhames">🥤 Vasilhames / Descartáveis</option>
+                    <option value="outros">✨ Outros</option>
+                  </select>
+                </div>
+
+                <div class="sm:col-span-12 flex justify-end pt-1">
+                  <button type="submit" class="btn-shimmer inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-pinheiro-700 to-pinheiro-600 hover:brightness-110 border border-dourado-300/25 text-white text-sm font-semibold shadow-md transition-all">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Adicionar Gasto</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Lista de Gastos -->
+            <div class="natal-card rounded-3xl p-6">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg font-bold text-marfim">
+                  Gastos Lançados (<span id="contador-despesas">0</span>)
+                </h3>
+                <button type="button" onclick="limparDespesas()" class="inline-flex items-center gap-1.5 text-xs font-semibold text-vinho-100/80 hover:text-vinho-100 transition-colors">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Limpar Tudo</span>
+                </button>
+              </div>
+
+              <div id="lista-despesas" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
+                <!-- Preenchido via js/app.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Coluna Direita: Resumo Inteligente e Botão WhatsApp -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="natal-card-strong rounded-3xl p-6 sm:p-7">
+              <div class="flex items-center justify-between mb-6">
+                <div>
+                  <span class="text-xs uppercase tracking-widest text-dourado-300 font-semibold">Resumo do Rateio</span>
+                  <h3 class="font-serif text-2xl font-bold text-marfim mt-0.5">Fechamento da Ceia</h3>
+                </div>
+                <span class="w-11 h-11 rounded-2xl bg-dourado-400/15 border border-dourado-300/30 text-dourado-300 flex items-center justify-center">
+                  <i data-lucide="pie-chart" class="w-5 h-5"></i>
+                </span>
+              </div>
+
+              <!-- Cards de Cotas -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3.5 mb-6">
+                <div class="rounded-2xl bg-gradient-to-r from-vinho-800 via-vinho-700 to-vinho-600 p-4 border border-dourado-300/35 shadow-lg">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-dourado-200">Cota Completa</span>
+                    <span id="badge-pagantes-comida" class="text-[11px] px-2.5 py-0.5 rounded-full bg-black/30 text-marfim">8 pessoas</span>
+                  </div>
+                  <p id="valor-cota-completa" class="font-serif text-3xl font-bold text-white mt-1.5">R$ 0,00</p>
+                  <p class="text-[11px] text-vinho-100/90 mt-1">Comida + Estrutura (Decoração, Vasilhames e Outros)</p>
+                </div>
+
+                <div class="rounded-2xl bg-white/5 p-4 border border-dourado-300/30">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-dourado-300">Cota Sem Comida</span>
+                    <span id="badge-isentos-comida" class="text-[11px] px-2.5 py-0.5 rounded-full bg-black/35 text-dourado-200">2 isentos</span>
+                  </div>
+                  <p id="valor-cota-sem-comida" class="font-serif text-3xl font-bold text-dourado-300 mt-1.5">R$ 0,00</p>
+                  <p class="text-[11px] text-pinheiro-100/75 mt-1">Apenas Estrutura (para quem contribui com pratos prontos)</p>
+                </div>
+              </div>
+
+              <!-- Detalhamento por Categoria -->
+              <div class="space-y-2.5 text-sm border-t border-dourado-300/15 pt-5 mb-6">
+                <div class="flex items-center justify-between text-pinheiro-100/85">
+                  <span>🍽️ Comida (separada)</span>
+                  <strong id="total-cat-comida" class="text-marfim">R$ 0,00</strong>
+                </div>
+                <div class="flex items-center justify-between text-pinheiro-100/85">
+                  <span>🎄 Decoração</span>
+                  <strong id="total-cat-decoracao" class="text-marfim">R$ 0,00</strong>
+                </div>
+                <div class="flex items-center justify-between text-pinheiro-100/85">
+                  <span>🥤 Vasilhames / Descartáveis</span>
+                  <strong id="total-cat-vasilhames" class="text-marfim">R$ 0,00</strong>
+                </div>
+                <div class="flex items-center justify-between text-pinheiro-100/85">
+                  <span>✨ Outros</span>
+                  <strong id="total-cat-outros" class="text-marfim">R$ 0,00</strong>
+                </div>
+                <div class="flex items-center justify-between pt-3 mt-3 border-t border-dourado-300/20 text-base">
+                  <span class="font-semibold text-dourado-300">Total Geral da Festa</span>
+                  <strong id="total-geral-despesas" class="font-serif text-xl text-dourado-300">R$ 0,00</strong>
+                </div>
+              </div>
+
+              <button type="button" onclick="copiarResumoWhatsApp()" class="btn-shimmer w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-400 hover:brightness-105 text-pinheiro-950 font-bold text-sm shadow-lg shadow-black/30 transition-all">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span>Copiar Resumo para WhatsApp</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="relative z-10 bg-pinheiro-950/80 backdrop-blur-md text-pinheiro-100/70 border-t border-dourado-300/15 py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="trees" class="w-4 h-4 text-dourado-300"></i>
+        <span class="font-serif text-sm font-semibold text-marfim">Natal Teixeira</span>
+        <span class="text-dourado-300/40">•</span>
+        <span>Feito com carinho para a nossa família</span>
+      </div>
+      <p>&copy; Yasmin Teixeira. Todos os direitos reservados. </p>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox da Galeria -->
+  <div id="modal-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-titulo" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 sm:p-6 flex items-center justify-center">
+    <div class="lightbox-dialog relative w-full max-w-4xl bg-pinheiro-950 rounded-3xl overflow-hidden border border-dourado-300/30 shadow-2xl">
+      <button type="button" onclick="fecharLightbox()" aria-label="Fechar ampliação" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-vinho-600 border border-white/15 text-white flex items-center justify-center transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <button type="button" onclick="navegarLightbox(-1)" aria-label="Foto anterior" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-pinheiro-700 border border-white/15 text-white flex items-center justify-center transition-colors">
+        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+      </button>
+
+      <button type="button" onclick="navegarLightbox(1)" aria-label="Próxima foto" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/60 hover:bg-pinheiro-700 border border-white/15 text-white flex items-center justify-center transition-colors">
+        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+      </button>
+
+      <div class="bg-black/50 flex items-center justify-center max-h-[68vh] overflow-hidden">
+        <img id="lightbox-imagem" src="" alt="" class="w-full max-h-[68vh] object-contain">
+      </div>
+
+      <div class="p-5 sm:p-6 bg-pinheiro-950 border-t border-dourado-300/15 text-marfim flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span id="lightbox-tag" class="inline-block text-[11px] font-bold uppercase tracking-widest text-dourado-300 mb-1"></span>
+          <h3 id="lightbox-titulo" class="font-serif text-xl sm:text-2xl font-bold text-marfim"></h3>
+          <p id="lightbox-descricao" class="text-sm text-pinheiro-100/80 mt-1"></p>
+        </div>
+        <span id="lightbox-contador" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/5 border border-dourado-300/25 text-dourado-300 self-start sm:self-center shrink-0"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <!-- Ícones Lucide e Lógica da Aplicação -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

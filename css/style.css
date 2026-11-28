@@ -1,0 +1,561 @@
+/* ==========================================================================
+   Natal Teixeira — Natal Noturno Sofisticado (Estilos & Animações)
+   ========================================================================== */
+
+:root {
+  --bg-noite-base: #071510;
+  --bg-noite-medio: #0d241b;
+  --bg-noite-profundo: #040d0a;
+  --surface-glass: rgba(13, 36, 27, 0.62);
+  --surface-glass-strong: rgba(8, 23, 17, 0.84);
+  --surface-input: rgba(5, 16, 12, 0.78);
+  --border-gold-subtle: rgba(243, 212, 133, 0.18);
+  --border-gold-glow: rgba(243, 212, 133, 0.48);
+  --accent-pinheiro: #1f5a42;
+  --accent-vinho: #9e1c28;
+  --accent-vinho-escuro: #64121a;
+  --accent-dourado: #e8bd55;
+  --accent-dourado-claro: #f7e1a0;
+  --text-marfim: #faf6ee;
+  --text-suave: #bfd1c8;
+}
+
+/* Base noturna, rolagem suave e esquema de cores nativo */
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--bg-noite-base);
+}
+
+body {
+  background-color: var(--bg-noite-base);
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(24, 71, 52, 0.42), transparent 55%),
+    linear-gradient(180deg, #071510 0%, #091b14 48%, #06120d 100%);
+  color: var(--text-marfim);
+  overflow-x: hidden;
+}
+
+/* Barra de rolagem personalizada em tons natalinos noturnos */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #276349 #091912;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #081711;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #1f5a42 0%, #9e1c28 65%, #d49f2f 100%);
+  border-radius: 9999px;
+  border: 2px solid #081711;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2b7557 0%, #b82331 65%, #f3d485 100%);
+}
+
+/* ==========================================================================
+   Camada 0: Fundo Atmosférico (Aurora Natalina + Neve & Poeira Dourada)
+   ========================================================================== */
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(95px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.aurora-1 {
+  width: 46vw;
+  height: 46vw;
+  min-width: 340px;
+  min-height: 340px;
+  top: -12%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(31, 108, 76, 0.55) 0%, rgba(13, 36, 27, 0) 70%);
+  animation: auroraDriftA 26s ease-in-out infinite alternate;
+}
+
+.aurora-2 {
+  width: 44vw;
+  height: 44vw;
+  min-width: 320px;
+  min-height: 320px;
+  top: 24%;
+  right: -12%;
+  background: radial-gradient(circle, rgba(158, 28, 40, 0.42) 0%, rgba(100, 18, 26, 0) 70%);
+  animation: auroraDriftB 32s ease-in-out infinite alternate;
+}
+
+.aurora-3 {
+  width: 40vw;
+  height: 40vw;
+  min-width: 280px;
+  min-height: 280px;
+  bottom: -14%;
+  left: 25%;
+  background: radial-gradient(circle, rgba(212, 159, 47, 0.24) 0%, rgba(212, 159, 47, 0) 70%);
+  animation: auroraDriftC 28s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(6vw, 5vh, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-7vw, 6vh, 0) scale(0.95);
+  }
+}
+
+@keyframes auroraDriftC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  100% {
+    transform: translate3d(5vw, -6vh, 0) scale(1.1);
+  }
+}
+
+/* Partículas leves de Neve e Poeira Dourada (GPU-accelerated) */
+#camada-particulas {
+  transition: opacity 0.45s ease;
+}
+
+.particula-neve {
+  position: absolute;
+  top: -5vh;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 252, 245, 0.92) 0%, rgba(255, 252, 245, 0.15) 70%, transparent 100%);
+  box-shadow: 0 0 8px rgba(255, 252, 245, 0.35);
+  will-change: transform, opacity;
+  animation: cairNeve var(--duracao, 18s) linear var(--atraso, 0s) infinite;
+}
+
+.particula-ouro {
+  position: absolute;
+  top: 105vh;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(247, 225, 160, 0.95) 0%, rgba(212, 159, 47, 0.3) 65%, transparent 100%);
+  box-shadow: 0 0 10px rgba(232, 189, 85, 0.55);
+  will-change: transform, opacity;
+  animation: flutuarOuro var(--duracao, 16s) ease-in-out var(--atraso, 0s) infinite;
+}
+
+@keyframes cairNeve {
+  0% {
+    transform: translate3d(0, -4vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--opacidade, 0.45);
+  }
+  85% {
+    opacity: var(--opacidade, 0.45);
+  }
+  100% {
+    transform: translate3d(var(--x-drift, 28px), 110vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes flutuarOuro {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--opacidade, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--x-drift, -24px), -55vh, 0) scale(1.15);
+    opacity: calc(var(--opacidade, 0.55) * 0.65);
+  }
+  80% {
+    opacity: var(--opacidade, 0.55);
+  }
+  100% {
+    transform: translate3d(calc(var(--x-drift, -24px) * -0.6), -112vh, 0) scale(0.8);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Halos por Seção, Glassmorphism e Inputs de Alto Contraste
+   ========================================================================== */
+
+.hero-pattern {
+  background-image: radial-gradient(rgba(243, 212, 133, 0.42) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 78%);
+}
+
+.secao-atmosferica {
+  position: relative;
+}
+
+.secao-halo-vinho::before,
+.secao-halo-dourado::before,
+.secao-halo-pinheiro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.secao-halo-pinheiro::before {
+  background: radial-gradient(ellipse 65% 50% at 20% 25%, rgba(31, 90, 66, 0.24), transparent 72%);
+}
+
+.secao-halo-vinho::before {
+  background: radial-gradient(ellipse 68% 55% at 80% 35%, rgba(158, 28, 40, 0.2), transparent 72%);
+}
+
+.secao-halo-dourado::before {
+  background: radial-gradient(ellipse 65% 50% at 25% 40%, rgba(212, 159, 47, 0.14), transparent 72%);
+}
+
+/* Cartões em Vidro Escuro Translúcido com Borda Dourada */
+.natal-card {
+  background: linear-gradient(155deg, rgba(18, 46, 35, 0.64) 0%, rgba(9, 25, 19, 0.76) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-gold-subtle);
+  box-shadow:
+    0 20px 44px -22px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.28s ease;
+}
+
+.natal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-gold-glow);
+  box-shadow:
+    0 24px 50px -20px rgba(0, 0, 0, 0.8),
+    0 0 24px -10px rgba(232, 189, 85, 0.22),
+    inset 0 1px 0 rgba(247, 225, 160, 0.16);
+}
+
+.natal-card-strong {
+  background: linear-gradient(160deg, rgba(16, 43, 32, 0.86) 0%, rgba(7, 21, 16, 0.92) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(243, 212, 133, 0.28);
+  box-shadow:
+    0 26px 56px -22px rgba(0, 0, 0, 0.82),
+    inset 0 1px 0 rgba(247, 225, 160, 0.14);
+}
+
+/* Inputs e Selects com alto contraste no tema escuro */
+.natal-input {
+  background-color: var(--surface-input);
+  color: var(--text-marfim);
+  border: 1px solid rgba(243, 212, 133, 0.22);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.natal-input::placeholder {
+  color: rgba(191, 209, 200, 0.5);
+}
+
+.natal-input:hover {
+  border-color: rgba(243, 212, 133, 0.38);
+}
+
+.natal-input:focus {
+  outline: none;
+  background-color: rgba(6, 20, 15, 0.95);
+  border-color: var(--accent-dourado);
+  box-shadow: 0 0 0 3px rgba(232, 189, 85, 0.2);
+}
+
+.natal-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+select.natal-input option {
+  background-color: #0b1f17;
+  color: #faf6ee;
+}
+
+/* ==========================================================================
+   Polimento Editorial: Shimmer, Divisores, Bento, Revelação, Scroll & Toasts
+   ========================================================================== */
+
+/* Shimmer Dourado no Título Principal */
+.texto-shimmer-ouro {
+  background: linear-gradient(
+    110deg,
+    #d49f2f 0%,
+    #f7e4ad 28%,
+    #e8bd55 48%,
+    #fff3cf 64%,
+    #d49f2f 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerOuro 7s linear infinite;
+}
+
+@keyframes shimmerOuro {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Reflexo Luminoso Diagonal nos Botões Principais */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  left: 145%;
+}
+
+/* Divisores Ornamentais entre Seções */
+.divisor-natal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.divisor-natal::before,
+.divisor-natal::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(243, 212, 133, 0.42) 50%,
+    transparent 100%
+  );
+}
+
+.divisor-emblema {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: rgba(13, 36, 27, 0.85);
+  border: 1px solid rgba(243, 212, 133, 0.35);
+  color: var(--accent-dourado-claro);
+  box-shadow: 0 0 16px rgba(232, 189, 85, 0.22);
+}
+
+/* Itens do Bento Grid */
+.bento-item {
+  border: 1px solid rgba(243, 212, 133, 0.18);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease;
+}
+
+.bento-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(243, 212, 133, 0.52);
+  box-shadow:
+    0 22px 44px -16px rgba(0, 0, 0, 0.78),
+    0 0 26px -10px rgba(232, 189, 85, 0.28);
+}
+
+.bento-item img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Modal Lightbox */
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.lightbox-dialog {
+  animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Revelação Festiva do Amigo Oculto */
+@keyframes revelacaoCard {
+  0% {
+    opacity: 0;
+    transform: scale(0.93) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes pulsoDourado {
+  0%, 100% {
+    box-shadow:
+      0 20px 50px -15px rgba(0, 0, 0, 0.8),
+      0 0 26px -4px rgba(232, 189, 85, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 24px 56px -12px rgba(0, 0, 0, 0.85),
+      0 0 42px 0px rgba(243, 212, 133, 0.58);
+  }
+}
+
+.revelacao-animada {
+  animation:
+    revelacaoCard 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    pulsoDourado 3.2s ease-in-out 0.45s infinite;
+}
+
+/* Scroll Reveal Progressivo */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Animações suaves para os Toasts */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+}
+
+.toast-item {
+  animation: toastSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.toast-item.toast-saindo {
+  animation: toastSlideOut 0.25s ease forwards;
+}
+
+/* ==========================================================================
+   Controle Manual de Pausa e Acessibilidade (prefers-reduced-motion)
+   ========================================================================== */
+
+body.animacoes-pausadas .aurora-orb,
+body.animacoes-pausadas .particula-neve,
+body.animacoes-pausadas .particula-ouro,
+body.animacoes-pausadas .texto-shimmer-ouro,
+body.animacoes-pausadas .revelacao-animada {
+  animation-play-state: paused !important;
+}
+
+body.animacoes-pausadas #camada-particulas {
+  opacity: 0;
+}
+
+body.animacoes-pausadas .reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .aurora-orb,
+  .particula-neve,
+  .particula-ouro,
+  .texto-shimmer-ouro,
+  .natal-card,
+  .bento-item,
+  .bento-item img,
+  .lightbox-dialog,
+  .revelacao-animada,
+  .toast-item,
+  .btn-shimmer::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  #camada-particulas {
+    display: none;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1;
+    transform: none;
+  }
+}

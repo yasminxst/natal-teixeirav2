@@ -1,0 +1,3 @@
+# Mantém o site privado da Família Teixeira fora dos mecanismos de busca
+User-agent: *
+Disallow: /
