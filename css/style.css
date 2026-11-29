@@ -1,16 +1,16 @@
 /* ==========================================================================
-   Natal Teixeira — Natal Noturno Sofisticado (Estilos & Animações)
+   Natal Teixeira — Natal Noturno Sofisticado (Otimizado para 60fps)
    ========================================================================== */
 
 :root {
   --bg-noite-base: #071510;
   --bg-noite-medio: #0d241b;
   --bg-noite-profundo: #040d0a;
-  --surface-glass: rgba(13, 36, 27, 0.62);
-  --surface-glass-strong: rgba(8, 23, 17, 0.84);
-  --surface-input: rgba(5, 16, 12, 0.78);
+  --surface-card-top: rgba(16, 42, 32, 0.88);
+  --surface-card-bottom: rgba(8, 23, 17, 0.94);
+  --surface-input: rgba(5, 16, 12, 0.88);
   --border-gold-subtle: rgba(243, 212, 133, 0.18);
-  --border-gold-glow: rgba(243, 212, 133, 0.48);
+  --border-gold-glow: rgba(243, 212, 133, 0.46);
   --accent-pinheiro: #1f5a42;
   --accent-vinho: #9e1c28;
   --accent-vinho-escuro: #64121a;
@@ -62,152 +62,116 @@ body {
 }
 
 /* ==========================================================================
-   Camada 0: Fundo Atmosférico (Aurora Natalina + Neve & Poeira Dourada)
+   Camada 0: Fundo Atmosférico Otimizado (Gradientes Difusos Sem filter:blur)
    ========================================================================== */
 
+#fundo-atmosferico {
+  contain: strict;
+  transform: translateZ(0);
+}
+
+/*
+ * Gradientes radiais multi-stop já produzem o efeito macio de aurora sem
+ * exigir filter: blur(95px), eliminando o gargalo de GPU em tela cheia.
+ */
 .aurora-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(95px);
-  opacity: 0.42;
+  pointer-events: none;
+  opacity: 0.7;
   will-change: transform;
 }
 
 .aurora-1 {
-  width: 46vw;
-  height: 46vw;
-  min-width: 340px;
-  min-height: 340px;
-  top: -12%;
-  left: -10%;
-  background: radial-gradient(circle, rgba(31, 108, 76, 0.55) 0%, rgba(13, 36, 27, 0) 70%);
-  animation: auroraDriftA 26s ease-in-out infinite alternate;
+  width: 62vmax;
+  height: 62vmax;
+  top: -20%;
+  left: -16%;
+  background: radial-gradient(
+    circle,
+    rgba(31, 108, 76, 0.32) 0%,
+    rgba(24, 71, 52, 0.16) 38%,
+    rgba(13, 36, 27, 0) 70%
+  );
+  animation: auroraDriftA 28s ease-in-out infinite alternate;
 }
 
 .aurora-2 {
-  width: 44vw;
-  height: 44vw;
-  min-width: 320px;
-  min-height: 320px;
-  top: 24%;
-  right: -12%;
-  background: radial-gradient(circle, rgba(158, 28, 40, 0.42) 0%, rgba(100, 18, 26, 0) 70%);
-  animation: auroraDriftB 32s ease-in-out infinite alternate;
+  width: 58vmax;
+  height: 58vmax;
+  top: 18%;
+  right: -18%;
+  background: radial-gradient(
+    circle,
+    rgba(158, 28, 40, 0.24) 0%,
+    rgba(100, 18, 26, 0.11) 40%,
+    rgba(100, 18, 26, 0) 70%
+  );
+  animation: auroraDriftB 34s ease-in-out infinite alternate;
 }
 
 .aurora-3 {
-  width: 40vw;
-  height: 40vw;
-  min-width: 280px;
-  min-height: 280px;
-  bottom: -14%;
-  left: 25%;
-  background: radial-gradient(circle, rgba(212, 159, 47, 0.24) 0%, rgba(212, 159, 47, 0) 70%);
-  animation: auroraDriftC 28s ease-in-out infinite alternate;
+  width: 54vmax;
+  height: 54vmax;
+  bottom: -22%;
+  left: 20%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 159, 47, 0.16) 0%,
+    rgba(212, 159, 47, 0.06) 42%,
+    rgba(212, 159, 47, 0) 70%
+  );
+  animation: auroraDriftC 30s ease-in-out infinite alternate;
 }
 
 @keyframes auroraDriftA {
   0% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(6vw, 5vh, 0) scale(1.12);
+    transform: translate3d(5vw, 4vh, 0);
   }
 }
 
 @keyframes auroraDriftB {
   0% {
-    transform: translate3d(0, 0, 0) scale(1.05);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(-7vw, 6vh, 0) scale(0.95);
+    transform: translate3d(-5vw, 5vh, 0);
   }
 }
 
 @keyframes auroraDriftC {
   0% {
-    transform: translate3d(0, 0, 0) scale(0.96);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translate3d(5vw, -6vh, 0) scale(1.1);
+    transform: translate3d(4vw, -4vh, 0);
   }
 }
 
-/* Partículas leves de Neve e Poeira Dourada (GPU-accelerated) */
-#camada-particulas {
-  transition: opacity 0.45s ease;
-}
-
-.particula-neve {
-  position: absolute;
-  top: -5vh;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 252, 245, 0.92) 0%, rgba(255, 252, 245, 0.15) 70%, transparent 100%);
-  box-shadow: 0 0 8px rgba(255, 252, 245, 0.35);
-  will-change: transform, opacity;
-  animation: cairNeve var(--duracao, 18s) linear var(--atraso, 0s) infinite;
-}
-
-.particula-ouro {
-  position: absolute;
-  top: 105vh;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(247, 225, 160, 0.95) 0%, rgba(212, 159, 47, 0.3) 65%, transparent 100%);
-  box-shadow: 0 0 10px rgba(232, 189, 85, 0.55);
-  will-change: transform, opacity;
-  animation: flutuarOuro var(--duracao, 16s) ease-in-out var(--atraso, 0s) infinite;
-}
-
-@keyframes cairNeve {
-  0% {
-    transform: translate3d(0, -4vh, 0);
-    opacity: 0;
-  }
-  12% {
-    opacity: var(--opacidade, 0.45);
-  }
-  85% {
-    opacity: var(--opacidade, 0.45);
-  }
-  100% {
-    transform: translate3d(var(--x-drift, 28px), 110vh, 0);
-    opacity: 0;
-  }
-}
-
-@keyframes flutuarOuro {
-  0% {
-    transform: translate3d(0, 0, 0) scale(0.75);
-    opacity: 0;
-  }
-  20% {
-    opacity: var(--opacidade, 0.55);
-  }
-  50% {
-    transform: translate3d(var(--x-drift, -24px), -55vh, 0) scale(1.15);
-    opacity: calc(var(--opacidade, 0.55) * 0.65);
-  }
-  80% {
-    opacity: var(--opacidade, 0.55);
-  }
-  100% {
-    transform: translate3d(calc(var(--x-drift, -24px) * -0.6), -112vh, 0) scale(0.8);
-    opacity: 0;
-  }
+/* Canvas único de neve e poeira dourada (1 camada leve em vez de dezenas no DOM) */
+#canvas-particulas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.35s ease;
 }
 
 /* ==========================================================================
-   Halos por Seção, Glassmorphism e Inputs de Alto Contraste
+   Halos por Seção, Cartões Translúcidos Rápidos e Inputs de Alto Contraste
    ========================================================================== */
 
 .hero-pattern {
-  background-image: radial-gradient(rgba(243, 212, 133, 0.42) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(243, 212, 133, 0.4) 1px, transparent 1px);
   background-size: 32px 32px;
   mask-image: radial-gradient(circle at 50% 45%, black 25%, transparent 78%);
 }
 
 .secao-atmosferica {
   position: relative;
+  contain: layout style;
 }
 
 .secao-halo-vinho::before,
@@ -221,47 +185,41 @@ body {
 }
 
 .secao-halo-pinheiro::before {
-  background: radial-gradient(ellipse 65% 50% at 20% 25%, rgba(31, 90, 66, 0.24), transparent 72%);
+  background: radial-gradient(ellipse 65% 50% at 20% 25%, rgba(31, 90, 66, 0.22), transparent 72%);
 }
 
 .secao-halo-vinho::before {
-  background: radial-gradient(ellipse 68% 55% at 80% 35%, rgba(158, 28, 40, 0.2), transparent 72%);
+  background: radial-gradient(ellipse 68% 55% at 80% 35%, rgba(158, 28, 40, 0.18), transparent 72%);
 }
 
 .secao-halo-dourado::before {
-  background: radial-gradient(ellipse 65% 50% at 25% 40%, rgba(212, 159, 47, 0.14), transparent 72%);
+  background: radial-gradient(ellipse 65% 50% at 25% 40%, rgba(212, 159, 47, 0.13), transparent 72%);
 }
 
-/* Cartões em Vidro Escuro Translúcido com Borda Dourada */
+/*
+ * Cartões com estética de vidro escuro sem backdrop-filter contínuo:
+ * evita re-desfoque de tela inteira a cada frame durante animações e scroll.
+ */
 .natal-card {
-  background: linear-gradient(155deg, rgba(18, 46, 35, 0.64) 0%, rgba(9, 25, 19, 0.76) 100%);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: linear-gradient(155deg, var(--surface-card-top) 0%, var(--surface-card-bottom) 100%);
   border: 1px solid var(--border-gold-subtle);
   box-shadow:
-    0 20px 44px -22px rgba(0, 0, 0, 0.72),
+    0 18px 40px -22px rgba(0, 0, 0, 0.72),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.28s ease;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.24s ease;
 }
 
 .natal-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
   border-color: var(--border-gold-glow);
-  box-shadow:
-    0 24px 50px -20px rgba(0, 0, 0, 0.8),
-    0 0 24px -10px rgba(232, 189, 85, 0.22),
-    inset 0 1px 0 rgba(247, 225, 160, 0.16);
 }
 
 .natal-card-strong {
-  background: linear-gradient(160deg, rgba(16, 43, 32, 0.86) 0%, rgba(7, 21, 16, 0.92) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(160deg, rgba(16, 43, 32, 0.94) 0%, rgba(7, 21, 16, 0.97) 100%);
   border: 1px solid rgba(243, 212, 133, 0.28);
   box-shadow:
-    0 26px 56px -22px rgba(0, 0, 0, 0.82),
+    0 24px 52px -22px rgba(0, 0, 0, 0.8),
     inset 0 1px 0 rgba(247, 225, 160, 0.14);
 }
 
@@ -283,7 +241,7 @@ body {
 
 .natal-input:focus {
   outline: none;
-  background-color: rgba(6, 20, 15, 0.95);
+  background-color: rgba(6, 20, 15, 0.96);
   border-color: var(--accent-dourado);
   box-shadow: 0 0 0 3px rgba(232, 189, 85, 0.2);
 }
@@ -299,36 +257,25 @@ select.natal-input option {
 }
 
 /* ==========================================================================
-   Polimento Editorial: Shimmer, Divisores, Bento, Revelação, Scroll & Toasts
+   Polimento Editorial (Zero Repaint Contínuo na Main Thread)
    ========================================================================== */
 
-/* Shimmer Dourado no Título Principal */
+/* Gradiente Dourado Metálico (sem animação contínua de background-position) */
 .texto-shimmer-ouro {
   background: linear-gradient(
-    110deg,
+    115deg,
     #d49f2f 0%,
-    #f7e4ad 28%,
-    #e8bd55 48%,
-    #fff3cf 64%,
+    #f7e4ad 35%,
+    #e8bd55 62%,
+    #fff3cf 88%,
     #d49f2f 100%
   );
-  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmerOuro 7s linear infinite;
 }
 
-@keyframes shimmerOuro {
-  0% {
-    background-position: 0% center;
-  }
-  100% {
-    background-position: 220% center;
-  }
-}
-
-/* Reflexo Luminoso Diagonal nos Botões Principais */
+/* Reflexo Luminoso Diagonal apenas sob demanda no hover dos botões principais */
 .btn-shimmer {
   position: relative;
   overflow: hidden;
@@ -344,16 +291,16 @@ select.natal-input option {
   background: linear-gradient(
     115deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0.32) 50%,
     transparent 100%
   );
   transform: skewX(-20deg);
-  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
 .btn-shimmer:hover::after {
-  left: 145%;
+  transform: translateX(420%) skewX(-20deg);
 }
 
 /* Divisores Ornamentais entre Seções */
@@ -387,41 +334,37 @@ select.natal-input option {
   width: 2rem;
   height: 2rem;
   border-radius: 9999px;
-  background: rgba(13, 36, 27, 0.85);
+  background: rgba(13, 36, 27, 0.92);
   border: 1px solid rgba(243, 212, 133, 0.35);
   color: var(--accent-dourado-claro);
-  box-shadow: 0 0 16px rgba(232, 189, 85, 0.22);
+  box-shadow: 0 0 14px rgba(232, 189, 85, 0.2);
 }
 
 /* Itens do Bento Grid */
 .bento-item {
   border: 1px solid rgba(243, 212, 133, 0.18);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s ease,
-              border-color 0.3s ease;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
 }
 
 .bento-item:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: rgba(243, 212, 133, 0.52);
-  box-shadow:
-    0 22px 44px -16px rgba(0, 0, 0, 0.78),
-    0 0 26px -10px rgba(232, 189, 85, 0.28);
 }
 
 .bento-item img {
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .bento-item:hover img {
-  transform: scale(1.06);
+  transform: scale(1.05);
 }
 
 /* Modal Lightbox */
 @keyframes modalPopIn {
   from {
     opacity: 0;
-    transform: scale(0.95) translateY(10px);
+    transform: scale(0.96) translateY(8px);
   }
   to {
     opacity: 1;
@@ -430,14 +373,14 @@ select.natal-input option {
 }
 
 .lightbox-dialog {
-  animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: modalPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Revelação Festiva do Amigo Oculto */
+/* Revelação Festiva do Amigo Oculto (apenas transform/opacity — 100% GPU) */
 @keyframes revelacaoCard {
   0% {
     opacity: 0;
-    transform: scale(0.93) translateY(14px);
+    transform: scale(0.94) translateY(12px);
   }
   100% {
     opacity: 1;
@@ -445,31 +388,19 @@ select.natal-input option {
   }
 }
 
-@keyframes pulsoDourado {
-  0%, 100% {
-    box-shadow:
-      0 20px 50px -15px rgba(0, 0, 0, 0.8),
-      0 0 26px -4px rgba(232, 189, 85, 0.35);
-  }
-  50% {
-    box-shadow:
-      0 24px 56px -12px rgba(0, 0, 0, 0.85),
-      0 0 42px 0px rgba(243, 212, 133, 0.58);
-  }
-}
-
 .revelacao-animada {
-  animation:
-    revelacaoCard 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-    pulsoDourado 3.2s ease-in-out 0.45s infinite;
+  box-shadow:
+    0 22px 50px -15px rgba(0, 0, 0, 0.8),
+    0 0 32px -4px rgba(232, 189, 85, 0.42);
+  animation: revelacaoCard 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 /* Scroll Reveal Progressivo */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-on-scroll.is-visible {
@@ -501,26 +432,22 @@ select.natal-input option {
 }
 
 .toast-item {
-  animation: toastSlideIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: toastSlideIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .toast-item.toast-saindo {
-  animation: toastSlideOut 0.25s ease forwards;
+  animation: toastSlideOut 0.22s ease forwards;
 }
 
 /* ==========================================================================
    Controle Manual de Pausa e Acessibilidade (prefers-reduced-motion)
    ========================================================================== */
 
-body.animacoes-pausadas .aurora-orb,
-body.animacoes-pausadas .particula-neve,
-body.animacoes-pausadas .particula-ouro,
-body.animacoes-pausadas .texto-shimmer-ouro,
-body.animacoes-pausadas .revelacao-animada {
+body.animacoes-pausadas .aurora-orb {
   animation-play-state: paused !important;
 }
 
-body.animacoes-pausadas #camada-particulas {
+body.animacoes-pausadas #canvas-particulas {
   opacity: 0;
 }
 
@@ -535,9 +462,6 @@ body.animacoes-pausadas .reveal-on-scroll {
   }
 
   .aurora-orb,
-  .particula-neve,
-  .particula-ouro,
-  .texto-shimmer-ouro,
   .natal-card,
   .bento-item,
   .bento-item img,
@@ -550,7 +474,7 @@ body.animacoes-pausadas .reveal-on-scroll {
     transform: none !important;
   }
 
-  #camada-particulas {
+  #canvas-particulas {
     display: none;
   }
 
