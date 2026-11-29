@@ -7,7 +7,7 @@
  * Após realizar o sorteio no "Painel do Organizador", copie a string gerada
  * e cole entre as aspas abaixo antes de publicar o site.
  */
-const CONFIGURACAO_SORTEIO_FIXO = "";
+const CONFIGURACAO_SORTEIO_FIXO = "eyJ2ZXJzYW8iOjEsImNyaWFkb0VtIjoiMjAyNi0xMS0yOVQyMDoxNTowOC4xMThaIiwicmVnaXN0cm9zIjpbeyJuIjoiWWFzbWluIiwicyI6Im14MmEzOWxoLTFseGUiLCJ2IjoiMWJhZnE4MCIsInAiOiJKRjFsU1pXc2hOeHZGanNVeStETW9BSXFMZ0VtdHBXc2duWXBjVkd0ZzdYRiJ9LHsibiI6Ik1hcmlhIiwicyI6Im14MmEzOWxpLTFtM3MiLCJ2IjoiNGZjbzlzIiwicCI6IksxOXZWNVdzaE54dkZqc1V5K0hNb0FOaE9BRW10cFdzZ25ZeFkwT3dndm1hUHc9PSJ9LHsibiI6IkVsaWFzIiwicyI6Im14MmEzOWxpLTQ5MSIsInYiOiJnc3ozNm8iLCJwIjoiTGxkMVZwV3NoTnh2RmpzVXkrSE1wVmRqY1FGU3VZQzVqMlVpZlZXaW52cUJMQT09In0seyJuIjoiQXNhcGgiLCJzIjoibXgyYTM5bGktMTA5MyIsInYiOiJ4ZXhpN2kiLCJwIjoiSUZkelVQeXMwOGtsUldrZW51U0l2RjlpY2dnbXdwcTVsM3MrWlU2d2txakoifSx7Im4iOiJWYW5lc3NhIiwicyI6Im14MmEzOWxpLTIwdnQiLCJ2IjoiMWJhOGsyZCIsInAiOiJMMEYwVityYXFKNW5HbkFmeHJ2WS9RZC9lUXRxak83Q2pYc3pka3luaHJYRiJ9LHsibiI6IkFuaW5oYSIsInMiOiJteDJhMzlsaS0xeGVmIiwidiI6Imhxb2ViMyIsInAiOiJKRmQyUUpXc2hOeHZGanNVeStITW9CWTNMUUVtdHBXc2duWXBiRlN2anY3WllCTT0ifSx7Im4iOiJBbmRyZWlhIiwicyI6Im14MmEzOWxpLTF1ejMiLCJ2IjoiMXR2bTQzaCIsInAiOiJPbE42UDVYN2taWThSREZCenFYUTVCUmhjUUZTdVlDNWoyVWdjazZnbi9YTFBnd3RTZz09In0seyJuIjoiUGF1bGEiLCJzIjoibXgyYTM5bGktMTY1NCIsInYiOiIxbnE5bjkzIiwicCI6Ik9GZHVSSldzaE54dkZqc1V5K0hNb0ZobmZ3RW10cFdzZ25Zc2QxUzh5ZW89In0seyJuIjoiRHVkYSIsInMiOiJteDJhMzlsaS1wbTAiLCJ2IjoiMTE2d3JwMCIsInAiOiJPa0JsVnVyWXZlRm5UV1ZWbGVuU3FBSTdaa3R4eU83Q2pYc3Vka3VpaHJYRiJ9LHsibiI6Ik1pcXVlaWFzIiwicyI6Im14MmEzOWxpLTE2Ym4iLCJ2IjoiMWRwcjNpaiIsInAiOiJPVnR1U3BXc2hOeHZGanNVeStITW9GZ3dKUUVtdHBXc2duWXRibG04bUxYRiJ9LHsibiI6IkVsb2FoIiwicyI6Im14MmEzOWxpLTFuNmEiLCJ2Ijoiem45ejh0IiwicCI6IktWZHBSSldzaE54dkZqc1V5K0hNb0FCa0tnRW10cFdzZ25ZbGEwR29qdjdaTVV4dyJ9LHsibiI6IkNhcmxpbmhvcyIsInMiOiJteDJhMzlsaS16d3YiLCJ2Ijoib3dpczZxIiwicCI6Ik9sTnVRUHZacCtGblRXVlZsZW5TcUFJN1prRnJqdTdDalhzMWRsZXVsT1RaYWhjPSJ9XX0=";
 
 // Chaves de armazenamento no localStorage
 const STORAGE_KEYS = {
@@ -249,17 +249,17 @@ function mostrarToast(mensagem, tipo = "sucesso") {
 
   const estilos = {
     sucesso: {
-      classe: "bg-pinheiro-900/95 backdrop-blur-md text-marfim border-dourado-300/40",
+      classe: "bg-pinheiro-900/95 text-marfim border-dourado-300/40",
       icone: "check-circle-2",
       corIcone: "text-dourado-300",
     },
     erro: {
-      classe: "bg-vinho-800/95 backdrop-blur-md text-white border-vinho-500/50",
+      classe: "bg-vinho-800/95 text-white border-vinho-500/50",
       icone: "alert-circle",
       corIcone: "text-vinho-100",
     },
     info: {
-      classe: "bg-pinheiro-950/95 backdrop-blur-md text-pinheiro-100 border-dourado-300/25",
+      classe: "bg-pinheiro-950/95 text-pinheiro-100 border-dourado-300/25",
       icone: "info",
       corIcone: "text-dourado-300",
     },
@@ -283,12 +283,135 @@ function mostrarToast(mensagem, tipo = "sucesso") {
 }
 
 /* ==========================================================================
-   Atmosfera Visual: Partículas de Fundo, Controle de Animação & Scroll Reveal
+   Atmosfera Visual: Canvas Leve de Neve/Ouro, Controle de Animação & Scroll
    ========================================================================== */
+
+const motorParticulas = {
+  canvas: null,
+  ctx: null,
+  largura: 0,
+  altura: 0,
+  itens: [],
+  rafId: null,
+  ultimoFrame: 0,
+  resizeTimer: null,
+};
+
+function redimensionarCanvasParticulas() {
+  const canvas = motorParticulas.canvas;
+  if (!canvas) return;
+
+  const largura = window.innerWidth;
+  const altura = window.innerHeight;
+  // Limita DPR em 1.5 para evitar preenchimento pesado em monitores 4K/Retina
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+  motorParticulas.largura = largura;
+  motorParticulas.altura = altura;
+  canvas.width = Math.floor(largura * dpr);
+  canvas.height = Math.floor(altura * dpr);
+
+  if (motorParticulas.ctx) {
+    motorParticulas.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  const ehMobile = largura < 768;
+  const quantidade = ehMobile ? 14 : 26;
+  const novas = [];
+
+  for (let i = 0; i < quantidade; i += 1) {
+    const ehOuro = i % 3 === 0;
+    novas.push({
+      ehOuro,
+      x: Math.random() * largura,
+      y: Math.random() * altura,
+      raio: ehOuro ? 1.2 + Math.random() * 1.4 : 1.4 + Math.random() * 2.1,
+      velY: ehOuro ? -(10 + Math.random() * 14) : (14 + Math.random() * 18),
+      velX: (Math.random() - 0.5) * 10,
+      fase: Math.random() * Math.PI * 2,
+      opacidade: ehOuro ? 0.35 + Math.random() * 0.35 : 0.22 + Math.random() * 0.32,
+    });
+  }
+
+  motorParticulas.itens = novas;
+}
+
+function renderizarFrameParticulas(timestamp) {
+  motorParticulas.rafId = null;
+
+  if (estado.animacoesPausadas || document.visibilityState === "hidden") {
+    return;
+  }
+
+  // Limita em ~30fps (33ms) para suavidade constante com uso mínimo de CPU/GPU
+  if (motorParticulas.ultimoFrame && timestamp - motorParticulas.ultimoFrame < 33) {
+    motorParticulas.rafId = window.requestAnimationFrame(renderizarFrameParticulas);
+    return;
+  }
+
+  const dt = motorParticulas.ultimoFrame
+    ? Math.min((timestamp - motorParticulas.ultimoFrame) / 1000, 0.1)
+    : 0.033;
+  motorParticulas.ultimoFrame = timestamp;
+
+  const { ctx, largura, altura, itens } = motorParticulas;
+  if (!ctx) return;
+
+  ctx.clearRect(0, 0, largura, altura);
+
+  for (let i = 0; i < itens.length; i += 1) {
+    const p = itens[i];
+    p.fase += dt * 0.9;
+    p.y += p.velY * dt;
+    p.x += (p.velX + Math.sin(p.fase) * 6) * dt;
+
+    if (!p.ehOuro && p.y > altura + 6) {
+      p.y = -6;
+      p.x = Math.random() * largura;
+    } else if (p.ehOuro && p.y < -6) {
+      p.y = altura + 6;
+      p.x = Math.random() * largura;
+    }
+
+    if (p.x < -8) p.x = largura + 8;
+    if (p.x > largura + 8) p.x = -8;
+
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.raio, 0, Math.PI * 2);
+    ctx.fillStyle = p.ehOuro
+      ? `rgba(247, 225, 160, ${p.opacidade.toFixed(2)})`
+      : `rgba(255, 252, 245, ${p.opacidade.toFixed(2)})`;
+    ctx.fill();
+  }
+
+  motorParticulas.rafId = window.requestAnimationFrame(renderizarFrameParticulas);
+}
+
+function iniciarLoopParticulas() {
+  if (!motorParticulas.canvas || motorParticulas.rafId !== null) return;
+  if (estado.animacoesPausadas || document.visibilityState === "hidden") return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  motorParticulas.ultimoFrame = 0;
+  motorParticulas.rafId = window.requestAnimationFrame(renderizarFrameParticulas);
+}
+
+function pararLoopParticulas() {
+  if (motorParticulas.rafId !== null) {
+    window.cancelAnimationFrame(motorParticulas.rafId);
+    motorParticulas.rafId = null;
+  }
+}
 
 function aplicarPreferenciaAnimacoes(pausadas) {
   estado.animacoesPausadas = Boolean(pausadas);
   document.body.classList.toggle("animacoes-pausadas", estado.animacoesPausadas);
+
+  if (estado.animacoesPausadas) {
+    pararLoopParticulas();
+  } else {
+    iniciarLoopParticulas();
+  }
 
   const btn = document.getElementById("btn-toggle-animacoes");
   if (btn) {
@@ -317,42 +440,32 @@ window.alternarAnimacoesFundo = function () {
 };
 
 function inicializarParticulasFundo() {
-  const camada = document.getElementById("camada-particulas");
-  if (!camada) return;
+  const canvas = document.getElementById("canvas-particulas");
+  if (!canvas) return;
 
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
 
-  const ehMobile = window.matchMedia && window.matchMedia("(max-width: 767px)").matches;
-  const totalParticulas = ehMobile ? 14 : 28;
-  const fragmento = document.createDocumentFragment();
+  const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
 
-  for (let i = 0; i < totalParticulas; i += 1) {
-    const ehOuro = i % 3 === 0;
-    const particula = document.createElement("span");
-    particula.className = ehOuro ? "particula-ouro" : "particula-neve";
+  motorParticulas.canvas = canvas;
+  motorParticulas.ctx = ctx;
 
-    const tamanho = ehOuro ? (2 + (i % 3)) : (3 + (i % 4));
-    const leftPct = ((i * 37 + inteiroAleatorioSeguro(19)) % 98) + 1;
-    const duracao = (ehOuro ? 14 : 15) + inteiroAleatorioSeguro(13);
-    const atraso = -inteiroAleatorioSeguro(duracao);
-    const drift = (inteiroAleatorioSeguro(2) === 0 ? 1 : -1) * (16 + inteiroAleatorioSeguro(34));
-    const opacidade = ehOuro ? (0.35 + (i % 3) * 0.12) : (0.22 + (i % 4) * 0.08);
+  redimensionarCanvasParticulas();
+  iniciarLoopParticulas();
 
-    particula.style.width = `${tamanho}px`;
-    particula.style.height = `${tamanho}px`;
-    particula.style.left = `${leftPct}%`;
-    particula.style.setProperty("--duracao", `${duracao}s`);
-    particula.style.setProperty("--atraso", `${atraso}s`);
-    particula.style.setProperty("--x-drift", `${drift}px`);
-    particula.style.setProperty("--opacidade", opacidade.toFixed(2));
-
-    fragmento.appendChild(particula);
-  }
-
-  camada.innerHTML = "";
-  camada.appendChild(fragmento);
+  window.addEventListener(
+    "resize",
+    () => {
+      clearTimeout(motorParticulas.resizeTimer);
+      motorParticulas.resizeTimer = setTimeout(() => {
+        redimensionarCanvasParticulas();
+      }, 200);
+    },
+    { passive: true }
+  );
 }
 
 function inicializarScrollReveal() {
@@ -563,11 +676,11 @@ function renderizarGaleria() {
           >
           <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-90 group-hover:opacity-100 transition-opacity"></div>
           <div class="absolute top-3.5 left-3.5">
-            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-pinheiro-950/75 backdrop-blur-md border border-dourado-300/30 text-[11px] font-semibold text-dourado-300">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-pinheiro-950/85 border border-dourado-300/30 text-[11px] font-semibold text-dourado-300">
               ${escaparHtml(foto.tag)}
             </span>
           </div>
-          <div class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-pinheiro-950/75 backdrop-blur-md border border-dourado-300/25 text-dourado-200 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+          <div class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-pinheiro-950/85 border border-dourado-300/25 text-dourado-200 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
             <i data-lucide="maximize-2" class="w-4 h-4"></i>
           </div>
           <div class="absolute bottom-0 inset-x-0 p-4 sm:p-5">
@@ -832,13 +945,13 @@ function renderizarConsultaSorteio() {
 
   if (badge) {
     if (!ativo) {
-      badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 backdrop-blur-md border border-dourado-300/20 text-xs font-semibold text-pinheiro-100/80 self-start md:self-auto";
+      badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pinheiro-900/85 border border-dourado-300/20 text-xs font-semibold text-pinheiro-100/85 self-start md:self-auto";
       badge.innerHTML = `<i data-lucide="clock" class="w-4 h-4 text-dourado-300"></i><span>Aguardando realização do sorteio</span>`;
     } else if (ativo.origem === "fixo") {
-      badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500/15 backdrop-blur-md border border-emerald-400/35 text-xs font-semibold text-emerald-200 self-start md:self-auto";
+      badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-950/85 border border-emerald-400/35 text-xs font-semibold text-emerald-200 self-start md:self-auto";
       badge.innerHTML = `<i data-lucide="lock" class="w-4 h-4 text-emerald-300"></i><span>Sorteio Oficial Publicado (${ativo.pacote.registros.length} participantes)</span>`;
     } else {
-      badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-dourado-400/15 backdrop-blur-md border border-dourado-300/35 text-xs font-semibold text-dourado-200 self-start md:self-auto";
+      badge.className = "inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-pinheiro-900/90 border border-dourado-300/35 text-xs font-semibold text-dourado-200 self-start md:self-auto";
       badge.innerHTML = `<i data-lucide="hard-drive" class="w-4 h-4 text-dourado-300"></i><span>Sorteio Local Ativo (${ativo.pacote.registros.length} participantes)</span>`;
     }
   }
@@ -1523,10 +1636,13 @@ window.addEventListener("DOMContentLoaded", () => {
     if (event.key === "ArrowRight") window.navegarLightbox(1);
   });
 
-  // Privacidade: esconde o resultado do Amigo Oculto se o usuário trocar de aba
+  // Privacidade & Performance: oculta resultado e pausa o Canvas ao sair da aba
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden") {
       window.esconderResultadoAmigoOculto();
+      pararLoopParticulas();
+    } else {
+      iniciarLoopParticulas();
     }
   });
 });
